@@ -14,9 +14,19 @@ import { neon } from "@neondatabase/serverless";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+// Vercel lets you pick a prefix when connecting storage (e.g. STORAGE_KV_REST_API_URL),
+// so match on the suffix.
+function envEndingWith(...suffixes) {
+  for (const suffix of suffixes) {
+    const key = Object.keys(process.env).find((k) => k === suffix || k.endsWith(`_${suffix}`));
+    if (key && process.env[key]) return process.env[key];
+  }
+  return undefined;
+}
+
+const REDIS_URL = envEndingWith("KV_REST_API_URL", "UPSTASH_REDIS_REST_URL");
+const REDIS_TOKEN = envEndingWith("KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
+const DATABASE_URL = envEndingWith("DATABASE_URL", "POSTGRES_URL");
 
 async function saveToRedis(record) {
   const res = await fetch(REDIS_URL, {
@@ -80,7 +90,9 @@ export async function POST(request) {
 
   const save = saver();
   if (!save) {
-    console.error("subscribe: no database connected to this project");
+    // Names only, never values, to show what storage the deployment can see.
+    const seen = Object.keys(process.env).filter((k) => /KV|REDIS|UPSTASH|DATABASE|POSTGRES/.test(k));
+    console.error(`subscribe: no database connected to this project (storage-like env vars: ${seen.join(", ") || "none"})`);
     return respond(503, { ok: false, error: "Signups open very soon. Please check back shortly." });
   }
 

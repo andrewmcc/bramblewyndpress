@@ -5,9 +5,17 @@
 
 import { neon } from "@neondatabase/serverless";
 
-const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+function envEndingWith(...suffixes) {
+  for (const suffix of suffixes) {
+    const key = Object.keys(process.env).find((k) => k === suffix || k.endsWith(`_${suffix}`));
+    if (key && process.env[key]) return process.env[key];
+  }
+  return undefined;
+}
+
+const REDIS_URL = envEndingWith("KV_REST_API_URL", "UPSTASH_REDIS_REST_URL");
+const REDIS_TOKEN = envEndingWith("KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
+const DATABASE_URL = envEndingWith("DATABASE_URL", "POSTGRES_URL");
 
 let rows;
 if (REDIS_URL && REDIS_TOKEN) {
