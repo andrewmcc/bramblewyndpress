@@ -6,26 +6,22 @@ books, authors and news to fill them.
 
 ## Design direction
 
-Inspired by independent literary presses that read as *considered* rather than
-*commercial*:
-
-- **Fitzcarraldo Editions**: a strict, numbered house style for covers. We borrow
-  the "Bramble Wynd No. 01" series numbering so the list feels collectable from day one.
-- **Faber / Pushkin Press**: calm editorial layouts with lots of space, the
-  books as the main visual, and type doing most of the work.
-- **Persephone Books**: one consistent palette and voice across everything.
-
-House style so far:
+**Quiet and minimal**, like a literary journal: one centred column, generous white
+space, almost no colour or ornament, and the type doing the work. The list is
+folklore, myth and nature writing, so the voice is calm, a little old-fashioned
+and rooted in the land.
 
 | | |
 |---|---|
-| Display type | Cormorant Garamond (headlines, wordmark) |
-| Reading type | EB Garamond (body copy) |
-| UI type | Inter (labels, buttons, small print) |
-| Palette | Paper `#f6f1e7`, Ink `#1d2620`, Bramble berry `#8e2f43`, Moss `#2f4a39`, Gold `#b08d4f` |
-| Motif | Bramble sprig mark; scalloped linocut pattern |
+| Display type | Cormorant Garamond (headlines, definitions, italics) |
+| Text type | EB Garamond (everything else, incl. tracked small caps for labels) |
+| Palette | Paper `#f7f4ee`, Ink `#1f211e`, Muted `#7d7f77`; Bramble berry `#8e2f43` only in the sprig |
+| Ornament | Outline bramble sprig; ⁂ section breaks |
+| Name | Styled **Bramble Wynd Press** (domain stays bramblewyndpress.com) |
 
-Light and dark modes are both first-class; dark mode is common on reading devices.
+The earlier, more decorative direction (illustrated covers, book-spine shelf, moss
+and berry colour blocks) is in git history at `e284ace` if it's wanted later, e.g.
+for the catalogue pages once real covers exist.
 
 ## Phase 1: Soft launch (now)
 
@@ -37,7 +33,7 @@ Goal: look credible and capture interested readers and writers.
 - [x] Thank-you page, branded 404
 - [x] Private Blob store `bramblewyndpress-signups` connected to the project
 - [ ] **Choose a newsletter provider** before the first send; import the CSV export
-- [x] Copy and design pass: name story, numbered sections, first-list shelf, colophon
+- [x] Copy and design pass: quiet/minimal direction, folklore & nature voice, name story
 - [ ] Client sign-off on copy (all wording is still proposed)
 - [ ] Contact email (e.g. hello@bramblewyndpress.com) and set up domain email
 - [x] Social share image (1200×630 PNG) for link previews
