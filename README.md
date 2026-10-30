@@ -12,10 +12,16 @@ See [docs/site-plan.md](docs/site-plan.md) for the roadmap and design direction.
 
 ## Mailing list
 
-The signup forms post to `api/subscribe.js`, which saves each email as a JSON file in a private Vercel Blob store (`signups/`). Repeat signups overwrite the same file.
-Setup: Vercel → Storage → Create → Blob (private) → connect to this project (all environments).
+The signup forms post to `api/subscribe.js`, which saves each email to the database
+connected in Vercel → Storage. Either works, detected from the env vars Vercel adds:
+
+- **Upstash Redis**: hash `signups` (field = email, value = JSON record)
+- **Neon Postgres**: table `signups (email, source, subscribed_at)`, created on first signup
+
+Repeat signups keep the original record. With no database connected the endpoint
+returns 503 and the form says signups open soon.
+
 Export: `npx vercel env pull .env.local && node --env-file=.env.local scripts/export-signups.mjs > signups.csv`
-Without a store the endpoint returns 503 and the form says signups open soon. Moving to Buttondown or Kit later is a small change to `saveSignup()`.
 
 ## Local preview
 
@@ -34,7 +40,7 @@ public/
   signup.js      signup form handling
   favicon.svg, robots.txt
 api/
-  subscribe.js   mailing list signup → Blob store
+  subscribe.js   mailing list signup → Redis or Postgres
 scripts/
   export-signups.mjs  download signups as CSV
 docs/

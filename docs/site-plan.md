@@ -33,9 +33,9 @@ Goal: look credible and capture interested readers and writers.
 
 - [x] Holding page live at www.bramblewyndpress.com
 - [x] Soft-launch homepage: hero, press statement, how we work, writers note, signup
-- [x] Signup form (two placements) → `/api/subscribe` → private Vercel Blob store (temporary)
+- [x] Signup form (two placements) → `/api/subscribe` → Vercel Storage database (temporary)
 - [x] Thank-you page, branded 404
-- [ ] Create the Blob store in Vercel and connect it to the project
+- [ ] Add a database (Upstash Redis or Neon) in Vercel Storage, connected to the project
 - [ ] **Choose a newsletter provider** before the first send; import the CSV export
 - [ ] Final copy pass: the statement and principles are draft wording
 - [ ] Contact email (e.g. hello@bramblewyndpress.com) and set up domain email
@@ -51,9 +51,9 @@ Goal: look credible and capture interested readers and writers.
 | Kit (ConvertKit) | Book marketing at scale | Used by many authors and publishers; landing pages, automations, reader magnets |
 | Mailchimp | Familiarity | Heavier, pricier as the list grows |
 
-For now signups are stored as private JSON files in Vercel Blob
+For now signups are stored in the project database (Upstash Redis or Neon)
 (`scripts/export-signups.mjs` exports a CSV). Switching to a provider is a small
-change to `saveSignup()` in `api/subscribe.js`, plus importing the CSV.
+change to `api/subscribe.js`, plus importing the CSV.
 
 ## Phase 2: First list announced
 

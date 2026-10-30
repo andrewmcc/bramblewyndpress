@@ -1,31 +1,48 @@
-// Mailing list signup. Saves each validated email as a small JSON file in a
-// private Vercel Blob store, one file per address under signups/.
+// Mailing list signup. Saves each validated email to whichever database is
+// connected to the project in Vercel → Storage:
 //
-// Setup: Vercel → Storage → Create → Blob (private), connect it to this project.
-// Vercel then provides the credentials automatically. Until then the endpoint
-// returns 503, so no signups are silently lost.
+//   Upstash Redis  (KV_REST_API_URL + KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_*)
+//                  → hash "signups", field = email, value = JSON record
+//   Neon Postgres  (DATABASE_URL) → table "signups" (created on first use)
+//
+// Repeat signups keep the original record. With no database connected the
+// endpoint returns 503, so no signups are silently lost.
 //
 // Export with: node --env-file=.env.local scripts/export-signups.mjs > signups.csv
 
-import { createHash } from "node:crypto";
-import { put } from "@vercel/blob";
+import { neon } from "@neondatabase/serverless";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function storeConfigured() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+
+async function saveToRedis(record) {
+  const res = await fetch(REDIS_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${REDIS_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify(["HSETNX", "signups", record.email, JSON.stringify(record)]),
+  });
+  if (!res.ok) throw new Error(`Redis ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
 
-async function saveSignup(email, source) {
-  // Same address → same file, so repeat signups don't create duplicates.
-  const id = createHash("sha256").update(email).digest("hex").slice(0, 32);
-  const record = { email, source, subscribedAt: new Date().toISOString() };
-  await put(`signups/${id}.json`, JSON.stringify(record), {
-    access: "private",
-    contentType: "application/json",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-  });
+async function saveToPostgres(record) {
+  const sql = neon(DATABASE_URL);
+  await sql`CREATE TABLE IF NOT EXISTS signups (
+    email text PRIMARY KEY,
+    source text,
+    subscribed_at timestamptz NOT NULL DEFAULT now()
+  )`;
+  await sql`INSERT INTO signups (email, source)
+    VALUES (${record.email}, ${record.source})
+    ON CONFLICT (email) DO NOTHING`;
+}
+
+function saver() {
+  if (REDIS_URL && REDIS_TOKEN) return saveToRedis;
+  if (DATABASE_URL) return saveToPostgres;
+  return null;
 }
 
 async function readEmail(request) {
@@ -61,8 +78,9 @@ export async function POST(request) {
     return respond(400, { ok: false, error: "Please enter a valid email address." });
   }
 
-  if (!storeConfigured()) {
-    console.error("subscribe: no Blob store connected to this project");
+  const save = saver();
+  if (!save) {
+    console.error("subscribe: no database connected to this project");
     return respond(503, { ok: false, error: "Signups open very soon. Please check back shortly." });
   }
 
@@ -72,7 +90,7 @@ export async function POST(request) {
   } catch {}
 
   try {
-    await saveSignup(email, source);
+    await save({ email, source, subscribedAt: new Date().toISOString() });
   } catch (err) {
     console.error("subscribe:", err.message);
     return respond(502, { ok: false, error: "Something went wrong. Please try again in a moment." });
