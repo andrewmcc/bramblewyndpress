@@ -6,9 +6,9 @@ Currently a static holding page served from `public/`.
 
 ## Hosting
 
-- **Vercel project:** `bramblewyndpress` (team: andrewmcc's projects), Git-linked to this repo
+- **Vercel project:** `bramblewyndpress-bl12` (team: andrewmcc's projects), Git-linked to this repo
 - **Production branch:** `main`. Every push deploys; other branches get preview URLs
-- **Domains:** `bramblewyndpress.com` (primary), `www.bramblewyndpress.com` → 308 redirect to apex
+- **Domains:** `www.bramblewyndpress.com` (primary), `bramblewyndpress.com` → 308 redirect to www
 - **DNS:** Vercel nameservers (`ns1/ns2.vercel-dns.com`)
 
 ## Local preview
