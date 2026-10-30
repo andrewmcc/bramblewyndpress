@@ -1,27 +1,31 @@
-// Mailing list signup. Forwards a validated email to the newsletter provider.
+// Mailing list signup. Saves each validated email as a small JSON file in a
+// private Vercel Blob store, one file per address under signups/.
 //
-// Configure in Vercel → Settings → Environment Variables:
-//   BUTTONDOWN_API_KEY   Buttondown API key (Settings → API in Buttondown)
+// Setup: Vercel → Storage → Create → Blob (private), connect it to this project.
+// Vercel then provides the credentials automatically. Until then the endpoint
+// returns 503, so no signups are silently lost.
 //
-// Until a key is set the endpoint returns 503, so no signups are silently lost.
+// Export with: node --env-file=.env.local scripts/export-signups.mjs > signups.csv
+
+import { createHash } from "node:crypto";
+import { put } from "@vercel/blob";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-async function subscribeButtondown(email, apiKey) {
-  const res = await fetch("https://api.buttondown.com/v1/subscribers", {
-    method: "POST",
-    headers: {
-      Authorization: `Token ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email_address: email, tags: ["website"] }),
-  });
-  if (res.ok) return;
+function storeConfigured() {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+}
 
-  const body = await res.text();
-  // An existing subscriber isn't an error from the reader's point of view.
-  if (res.status === 400 && /already|exists/i.test(body)) return;
-  throw new Error(`Buttondown ${res.status}: ${body.slice(0, 300)}`);
+async function saveSignup(email, source) {
+  // Same address → same file, so repeat signups don't create duplicates.
+  const id = createHash("sha256").update(email).digest("hex").slice(0, 32);
+  const record = { email, source, subscribedAt: new Date().toISOString() };
+  await put(`signups/${id}.json`, JSON.stringify(record), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+  });
 }
 
 async function readEmail(request) {
@@ -57,14 +61,18 @@ export async function POST(request) {
     return respond(400, { ok: false, error: "Please enter a valid email address." });
   }
 
-  const apiKey = process.env.BUTTONDOWN_API_KEY;
-  if (!apiKey) {
-    console.error("subscribe: BUTTONDOWN_API_KEY is not set");
+  if (!storeConfigured()) {
+    console.error("subscribe: no Blob store connected to this project");
     return respond(503, { ok: false, error: "Signups open very soon. Please check back shortly." });
   }
 
+  let source = "unknown";
   try {
-    await subscribeButtondown(email, apiKey);
+    source = new URL(request.headers.get("referer") || "").pathname;
+  } catch {}
+
+  try {
+    await saveSignup(email, source);
   } catch (err) {
     console.error("subscribe:", err.message);
     return respond(502, { ok: false, error: "Something went wrong. Please try again in a moment." });

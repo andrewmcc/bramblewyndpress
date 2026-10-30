@@ -2,7 +2,7 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-const SUCCESS = "Thank you. Please check your inbox to confirm your subscription.";
+const SUCCESS = "Thank you, you're on the list. We'll be in touch when our first books are ready.";
 const FAILURE = "Something went wrong. Please try again in a moment.";
 
 if (new URLSearchParams(location.search).get("signup") === "error") {

@@ -12,9 +12,10 @@ See [docs/site-plan.md](docs/site-plan.md) for the roadmap and design direction.
 
 ## Mailing list
 
-The signup forms post to `api/subscribe.js`, which forwards the email to Buttondown.
-Set `BUTTONDOWN_API_KEY` in Vercel → Settings → Environment Variables (Production and Preview).
-Without it the endpoint returns 503 and the form says signups open soon.
+The signup forms post to `api/subscribe.js`, which saves each email as a JSON file in a private Vercel Blob store (`signups/`). Repeat signups overwrite the same file.
+Setup: Vercel → Storage → Create → Blob (private) → connect to this project (all environments).
+Export: `npx vercel env pull .env.local && node --env-file=.env.local scripts/export-signups.mjs > signups.csv`
+Without a store the endpoint returns 503 and the form says signups open soon. Moving to Buttondown or Kit later is a small change to `saveSignup()`.
 
 ## Local preview
 
@@ -33,7 +34,9 @@ public/
   signup.js      signup form handling
   favicon.svg, robots.txt
 api/
-  subscribe.js   mailing list signup → provider
+  subscribe.js   mailing list signup → Blob store
+scripts/
+  export-signups.mjs  download signups as CSV
 docs/
   site-plan.md   roadmap
 vercel.json      output dir, clean URLs, security headers

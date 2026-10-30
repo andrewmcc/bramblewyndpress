@@ -33,9 +33,10 @@ Goal: look credible and capture interested readers and writers.
 
 - [x] Holding page live at www.bramblewyndpress.com
 - [x] Soft-launch homepage: hero, press statement, how we work, writers note, signup
-- [x] Signup form (two placements) → `/api/subscribe` → newsletter provider
+- [x] Signup form (two placements) → `/api/subscribe` → private Vercel Blob store (temporary)
 - [x] Thank-you page, branded 404
-- [ ] **Choose a newsletter provider** and add its API key in Vercel (see below)
+- [ ] Create the Blob store in Vercel and connect it to the project
+- [ ] **Choose a newsletter provider** before the first send; import the CSV export
 - [ ] Final copy pass: the statement and principles are draft wording
 - [ ] Contact email (e.g. hello@bramblewyndpress.com) and set up domain email
 - [ ] Social share image (1200×630 PNG) for link previews
@@ -46,11 +47,13 @@ Goal: look credible and capture interested readers and writers.
 
 | Provider | Good for | Notes |
 |---|---|---|
-| **Buttondown** (wired up) | Simple, writerly newsletters | Clean API, double opt-in, cheap. Free tier is small |
+| **Buttondown** | Simple, writerly newsletters | Clean API, double opt-in, cheap. Free tier is small |
 | Kit (ConvertKit) | Book marketing at scale | Used by many authors and publishers; landing pages, automations, reader magnets |
 | Mailchimp | Familiarity | Heavier, pricier as the list grows |
 
-The function is written so a second provider is a small change.
+For now signups are stored as private JSON files in Vercel Blob
+(`scripts/export-signups.mjs` exports a CSV). Switching to a provider is a small
+change to `saveSignup()` in `api/subscribe.js`, plus importing the CSV.
 
 ## Phase 2: First list announced
 
