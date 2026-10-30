@@ -7,9 +7,11 @@ books, authors and news to fill them.
 ## Design direction
 
 **Quiet and minimal**, like a literary journal: one centred column, generous white
-space, almost no colour or ornament, and the type doing the work. The list is
-folklore, myth and nature writing, so the voice is calm, a little old-fashioned
-and rooted in the land.
+space, almost no colour or ornament, and the type doing the work. The voice is
+calm and unhurried.
+
+**Copy stays non-committal** about what the press will publish: no genres,
+title counts, dates or submission promises until the client is ready to announce.
 
 | | |
 |---|---|
@@ -33,7 +35,7 @@ Goal: look credible and capture interested readers and writers.
 - [x] Thank-you page, branded 404
 - [x] Private Blob store `bramblewyndpress-signups` connected to the project
 - [ ] **Choose a newsletter provider** before the first send; import the CSV export
-- [x] Copy and design pass: quiet/minimal direction, folklore & nature voice, name story
+- [x] Copy and design pass: quiet/minimal direction, non-committal copy, name story
 - [ ] Client sign-off on copy (all wording is still proposed)
 - [ ] Contact email (e.g. hello@bramblewyndpress.com) and set up domain email
 - [x] Social share image (1200×630 PNG) for link previews
