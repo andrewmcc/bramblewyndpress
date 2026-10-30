@@ -1,6 +1,6 @@
-# Bramblewynd Press
+# Bramble Wynd Press
 
-Website for Bramblewynd Press, an independent publisher of digital books.
+Website for Bramble Wynd Press, an independent publisher of digital books.
 See [docs/site-plan.md](docs/site-plan.md) for the roadmap and design direction.
 
 ## Hosting

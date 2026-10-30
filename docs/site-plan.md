@@ -1,4 +1,4 @@
-# Bramblewynd Press: site plan
+# Bramble Wynd Press: site plan
 
 A living plan for bramblewyndpress.com. The site grows with the press: start as a
 soft-launch page that builds a mailing list, then add pages as there are real
@@ -10,7 +10,7 @@ Inspired by independent literary presses that read as *considered* rather than
 *commercial*:
 
 - **Fitzcarraldo Editions**: a strict, numbered house style for covers. We borrow
-  the "Bramblewynd No. 01" series numbering so the list feels collectable from day one.
+  the "Bramble Wynd No. 01" series numbering so the list feels collectable from day one.
 - **Faber / Pushkin Press**: calm editorial layouts with lots of space, the
   books as the main visual, and type doing most of the work.
 - **Persephone Books**: one consistent palette and voice across everything.
