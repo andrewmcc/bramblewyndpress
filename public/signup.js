@@ -2,7 +2,7 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-const SUCCESS = "Thank you. You'll hear from us when there's news to share.";
+const SUCCESS = "Thank you. You're on the list, and you'll be the first to hear our news.";
 const FAILURE = "Something went wrong. Please try again in a moment.";
 
 if (new URLSearchParams(location.search).get("signup") === "error") {
@@ -43,3 +43,21 @@ document.querySelectorAll("[data-signup]").forEach((form) => {
     }
   });
 });
+
+// Fade sections in as they scroll into view.
+const revealables = document.querySelectorAll("[data-reveal], .shelf");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+  );
+  revealables.forEach((el) => io.observe(el));
+} else {
+  revealables.forEach((el) => el.classList.add("in"));
+}

@@ -6,24 +6,22 @@ books, authors and news to fill them.
 
 ## Design direction
 
-**Quiet and minimal**, like a literary journal: one centred column, generous white
-space, almost no colour or ornament, and the type doing the work. The voice is
-calm and unhurried.
-
-**Copy stays non-committal** about what the press will publish: no genres,
-title counts, dates or submission promises until the client is ready to announce.
+Editorial and bookish: cream paper, Garamond type, illustrated book covers in the
+hero, a shelf of numbered spines, a moss-green signup band and colophon footer.
+Draws on independent literary presses (Fitzcarraldo's numbered series, the calm
+layouts of Faber and Pushkin Press, Persephone's consistent house style).
 
 | | |
 |---|---|
-| Display type | Cormorant Garamond (headlines, definitions, italics) |
-| Text type | EB Garamond (everything else, incl. tracked small caps for labels) |
-| Palette | Paper `#f7f4ee`, Ink `#1f211e`, Muted `#7d7f77`; Bramble berry `#8e2f43` only in the sprig |
-| Ornament | Outline bramble sprig; ⁂ section breaks |
+| Display type | Cormorant Garamond (headlines, wordmark) |
+| Reading type | EB Garamond (body copy) |
+| UI type | Inter (labels, buttons, small print) |
+| Palette | Paper `#f6f1e7`, Ink `#1d2620`, Berry `#8e2f43`, Moss `#2f4a39`, Gold `#b08d4f` |
 | Name | Styled **Bramble Wynd Press** (domain stays bramblewyndpress.com) |
 
-The earlier, more decorative direction (illustrated covers, book-spine shelf, moss
-and berry colour blocks) is in git history at `e284ace` if it's wanted later, e.g.
-for the catalogue pages once real covers exist.
+**Copy stays non-committal** about what the press will publish: no genres,
+title counts, dates or submission promises until the client is ready to announce.
+A quieter, minimal alternative is in git history at `d7e7f72`.
 
 ## Phase 1: Soft launch (now)
 
@@ -35,7 +33,7 @@ Goal: look credible and capture interested readers and writers.
 - [x] Thank-you page, branded 404
 - [x] Private Blob store `bramblewyndpress-signups` connected to the project
 - [ ] **Choose a newsletter provider** before the first send; import the CSV export
-- [x] Copy and design pass: quiet/minimal direction, non-committal copy, name story
+- [x] Copy and design pass: editorial direction, non-committal copy
 - [ ] Client sign-off on copy (all wording is still proposed)
 - [ ] Contact email (e.g. hello@bramblewyndpress.com) and set up domain email
 - [x] Social share image (1200×630 PNG) for link previews
