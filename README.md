@@ -35,7 +35,8 @@ public/
   404.html       not-found page
   styles.css     shared styles
   signup.js      signup form handling
-  favicon.svg, robots.txt
+  og.png         link-preview image (1200×630)
+  favicon.svg, apple-touch-icon.png, robots.txt
 api/
   subscribe.js   mailing list signup → Blob store
 scripts/

@@ -1,25 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bramblewynd Press — Independent digital publishing</title>
-  <meta name="description" content="Bramblewynd Press is a new independent publisher of digital books. Join the list to hear about our first titles.">
+  <meta name="description" content="Bramblewynd Press is a new independent publisher of digital books: carefully edited, beautifully made and set to read well on any screen. Join the list to see our first titles before anyone else.">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121814" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://www.bramblewyndpress.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bramblewynd Press">
-  <meta property="og:title" content="Bramblewynd Press">
-  <meta property="og:description" content="A new independent publisher of digital books. Join the list to hear about our first titles.">
+  <meta property="og:title" content="Bramblewynd Press — Books worth losing your way in">
+  <meta property="og:description" content="A new independent publisher of digital books. Join the list to see our first titles before anyone else.">
   <meta property="og:url" content="https://www.bramblewyndpress.com/">
+  <meta property="og:image" content="https://www.bramblewyndpress.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bramblewynd Press: Books worth losing your way in.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Bramblewynd Press",
+    "url": "https://www.bramblewyndpress.com/",
+    "logo": "https://www.bramblewyndpress.com/apple-touch-icon.png",
+    "description": "An independent publisher of digital books."
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="notice">
+    <div class="wrap">
+      <span>Our debut list is in the making.</span>
+      <a href="#join">Join the list to see it first <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
   <header class="masthead">
     <div class="wrap">
       <a class="wordmark" href="/" aria-label="Bramblewynd Press, home">
@@ -32,17 +58,21 @@
         </svg>
         <span>Bramblewynd <em>Press</em></span>
       </a>
-      <nav aria-label="Primary"><a href="#join">Join the list</a></nav>
+      <nav aria-label="Primary">
+        <a href="#press">The press</a>
+        <a href="#writers">For writers</a>
+        <a class="nav-cta" href="#join">Join the list</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="wrap">
-        <div>
-          <p class="eyebrow">A new press for digital books</p>
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Independent digital publishing <span class="nowrap">· Est. 2026</span></p>
           <h1>Books worth <em>losing your way</em> in.</h1>
-          <p class="lede">Bramblewynd is an independent publisher making carefully edited, beautifully set books for every screen. Our first list is taking shape.</p>
+          <p class="lede">Bramblewynd Press is a new independent publisher of digital books: carefully edited, beautifully made and set to read well on any screen.</p>
           <form class="signup" action="/api/subscribe" method="post" data-signup>
             <label class="visually-hidden" for="email-hero">Email address</label>
             <div class="signup-row">
@@ -50,31 +80,31 @@
               <button type="submit">Join the list</button>
             </div>
             <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-            <p class="fine">Occasional letters about first titles and launches. No spam, unsubscribe at any time.</p>
+            <p class="fine">Be first to see our debut titles and cover reveals. We only write when there's something worth reading.</p>
             <p class="status" role="status" aria-live="polite"></p>
           </form>
         </div>
 
         <div class="shelf" aria-hidden="true">
           <div class="cover cover-1">
-            <span class="no">Bramblewynd No.&nbsp;01</span>
+            <span class="no">No.&nbsp;01</span>
             <span class="title">Title to be announced</span>
             <svg class="sprig" viewBox="0 0 64 64">
-              <path d="M32 58V14" stroke="currentColor" stroke-width="1.6" fill="none"/>
-              <path d="M32 30c-8-1-13-6-14-13 8 0 13 5 14 13zM32 40c8-1 13-6 14-13-8 0-13 5-14 13zM32 50c-6-1-10-4-11-10 6 0 10 4 11 10z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M32 58V14" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              <path d="M32 30c-8-1-13-6-14-13 8 0 13 5 14 13zM32 40c8-1 13-6 14-13-8 0-13 5-14 13zM32 50c-6-1-10-4-11-10 6 0 10 4 11 10z" fill="none" stroke="currentColor" stroke-width="1.4"/>
               <circle cx="32" cy="10" r="4" fill="#c9a96a"/>
             </svg>
             <span class="imprint">Bramblewynd</span>
           </div>
           <div class="cover cover-2">
-            <span class="no">Bramblewynd No.&nbsp;02</span>
+            <span class="no">No.&nbsp;02</span>
+            <span class="numeral">ii</span>
             <span class="title">Forthcoming</span>
-            <span class="rule"></span>
             <span class="imprint">Bramblewynd</span>
           </div>
           <div class="cover cover-3">
             <span class="pattern"></span>
-            <span class="no">Bramblewynd No.&nbsp;03</span>
+            <span class="no">No.&nbsp;03</span>
             <span class="title">In the making</span>
             <span class="rule"></span>
             <span class="imprint">Bramblewynd</span>
@@ -83,64 +113,108 @@
       </div>
     </section>
 
-    <section class="section manifesto" aria-labelledby="press-heading">
+    <section class="section name" aria-labelledby="name-heading">
       <div class="wrap">
-        <p class="eyebrow" id="press-heading">The press</p>
-        <div>
-          <blockquote>The best stories grow in the overlooked places, along the hedgerows, off the main road. <em>We publish those.</em></blockquote>
-          <p class="body">Bramblewynd is built digital-first. That doesn't mean less care. It means every book is edited, designed and typeset to read beautifully wherever it's opened, on an e-reader, a phone or a laptop, and to reach readers without waiting on a print run.</p>
+        <h2 class="visually-hidden" id="name-heading">About the name</h2>
+        <dl class="entries" data-reveal>
+          <div class="entry">
+            <dt>bramble <span class="pos">n.</span></dt>
+            <dd>A wild, thorny shrub of hedgerows and waste ground, bearing blackberries in late summer.</dd>
+          </div>
+          <div class="entry">
+            <dt>wynd <span class="pos">n.</span> <span class="lang">Scots</span></dt>
+            <dd>A narrow lane, winding between buildings in an old town.</dd>
+          </div>
+        </dl>
+        <p class="gloss" data-reveal><em>Bramblewynd:</em> the narrow way through the thicket. It's where we believe the best stories are found.</p>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="press" aria-labelledby="press-heading">
+      <div class="wrap">
+        <p class="eyebrow" id="press-heading">I. The press</p>
+        <div data-reveal>
+          <blockquote>Some stories grow in overlooked places, along the hedgerow and off the main road. <em>We go looking for them.</em></blockquote>
+          <div class="body">
+            <p class="dropcap">Bramblewynd is a small press built for the way people read now. Every book we publish is edited with the patience of a traditional house, then designed and typeset to read beautifully wherever it's opened: an e-reader on the commute, a phone at midnight, a laptop on a rainy Sunday.</p>
+            <p>Publishing digitally means a story can reach its readers the day it's ready. It never means doing less for it.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section principles" aria-labelledby="principles-heading">
       <div class="wrap">
-        <p class="eyebrow">How we work</p>
-        <h2 id="principles-heading">Small list, close attention.</h2>
-        <ol>
+        <p class="eyebrow">II. How we work</p>
+        <h2 id="principles-heading">Fewer books, <em>closer attention.</em></h2>
+        <ol data-reveal>
           <li>
             <span class="num">i.</span>
-            <h3>Edited with care</h3>
-            <p>A handful of titles a year, each given the time a book deserves, from structural edit to final proof.</p>
+            <h3>A small, considered list</h3>
+            <p>We publish only a handful of titles each year, so every book has its editor's full attention, from first draft to final proof.</p>
           </li>
           <li>
             <span class="num">ii.</span>
-            <h3>Set for every screen</h3>
-            <p>Thoughtful typography, accessible formats and covers made to hold their own at thumbnail size.</p>
+            <h3>Made for the screen</h3>
+            <p>Careful typography, accessible formats and covers designed to hold their own at thumbnail size as well as full page.</p>
           </li>
           <li>
             <span class="num">iii.</span>
-            <h3>Built with authors</h3>
-            <p>Clear terms, honest communication and a press that stays in the conversation long after launch day.</p>
+            <h3>Alongside our authors</h3>
+            <p>Clear terms, honest conversation and a press that stays invested long after publication day.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="section authors" aria-labelledby="authors-heading">
+    <section class="section first-list" aria-labelledby="list-heading">
       <div class="wrap">
-        <div>
-          <p class="eyebrow">For writers</p>
-          <h2 id="authors-heading">Submissions open soon.</h2>
+        <div class="first-list-copy" data-reveal>
+          <p class="eyebrow">III. The first list</p>
+          <h2 id="list-heading">Six spines, <em>still unwritten.</em></h2>
+          <p>Our debut titles are being chosen now. Subscribers will see them first: the books, the authors and the covers, before they're announced anywhere else.</p>
+          <a class="text-link" href="#join">Reserve your place on the list <span aria-hidden="true">→</span></a>
         </div>
-        <p>We'll open for submissions once our first list is announced. Join the list below and you'll hear the moment we're reading.</p>
+        <div class="spines" aria-hidden="true" data-reveal>
+          <span class="spine s1"><b>Bramblewynd</b><i>No. 01</i></span>
+          <span class="spine s2"><b>Bramblewynd</b><i>No. 02</i></span>
+          <span class="spine s3"><b>Bramblewynd</b><i>No. 03</i></span>
+          <span class="spine s4"><b>Bramblewynd</b><i>No. 04</i></span>
+          <span class="spine s5"><b>Bramblewynd</b><i>No. 05</i></span>
+          <span class="spine s6"><b>Bramblewynd</b><i>No. 06</i></span>
+          <span class="shelf-board"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section writers" id="writers" aria-labelledby="writers-heading">
+      <div class="wrap">
+        <div data-reveal>
+          <p class="eyebrow">IV. For writers</p>
+          <h2 id="writers-heading">Submissions open <em>after launch.</em></h2>
+        </div>
+        <div data-reveal>
+          <p>We'll be reading for our second list soon after the first is announced. We're looking for distinctive voices and stories that take the less obvious path.</p>
+          <p>Join the list and you'll hear the moment we open, along with our guidelines.</p>
+        </div>
       </div>
     </section>
 
     <section class="band" id="join" aria-labelledby="join-heading">
       <div class="wrap">
-        <div>
+        <div data-reveal>
           <p class="eyebrow">The Bramblewynd letter</p>
-          <h2 id="join-heading" style="margin-top:14px">Be first to hear about <em>our first books.</em></h2>
+          <h2 id="join-heading">Be first <em>through the gate.</em></h2>
+          <p class="band-lede">First looks at our debut titles, cover reveals and the occasional dispatch from the hedgerow. Straight to your inbox, before anyone else.</p>
         </div>
-        <form class="signup" action="/api/subscribe" method="post" data-signup>
+        <form class="signup" action="/api/subscribe" method="post" data-signup data-reveal>
           <label class="visually-hidden" for="email-band">Email address</label>
           <div class="signup-row">
             <input id="email-band" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
             <button type="submit">Join the list</button>
           </div>
           <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-          <p class="fine">Occasional letters about first titles and launches. No spam, unsubscribe at any time.</p>
+          <p class="fine">No spam, ever. Unsubscribe with one click.</p>
           <p class="status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -149,8 +223,26 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; <span data-year>2026</span> Bramblewynd Press</span>
-      <span>Independent digital publishing</span>
+      <div class="footer-brand">
+        <a class="wordmark" href="/" aria-label="Bramblewynd Press, home">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 56V18" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M32 30c-8-1-13-6-14-13 8 0 13 5 14 13z" fill="var(--leaf)"/>
+            <path d="M32 40c8-1 13-6 14-13-8 0-13 5-14 13z" fill="var(--leaf)"/>
+            <path d="M32 50c-6-1-10-4-11-10 6 0 10 4 11 10z" fill="var(--leaf)" opacity=".7"/>
+            <circle cx="32" cy="13" r="5" fill="var(--berry)"/>
+          </svg>
+          <span>Bramblewynd <em>Press</em></span>
+        </a>
+        <p>Independent digital publishing.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#press">The press</a>
+        <a href="#writers">For writers</a>
+        <a href="#join">Newsletter</a>
+      </nav>
+      <p class="colophon"><span class="eyebrow">Colophon</span> Set in Cormorant Garamond and EB Garamond, with Inter for the small print. The bramble sprig is our own.</p>
+      <p class="legal">&copy; <span data-year>2026</span> Bramblewynd Press. All rights reserved.</p>
     </div>
   </footer>
 

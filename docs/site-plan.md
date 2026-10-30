@@ -37,9 +37,10 @@ Goal: look credible and capture interested readers and writers.
 - [x] Thank-you page, branded 404
 - [x] Private Blob store `bramblewyndpress-signups` connected to the project
 - [ ] **Choose a newsletter provider** before the first send; import the CSV export
-- [ ] Final copy pass: the statement and principles are draft wording
+- [x] Copy and design pass: name story, numbered sections, first-list shelf, colophon
+- [ ] Client sign-off on copy (all wording is still proposed)
 - [ ] Contact email (e.g. hello@bramblewyndpress.com) and set up domain email
-- [ ] Social share image (1200×630 PNG) for link previews
+- [x] Social share image (1200×630 PNG) for link previews
 - [ ] Privacy notice (required once collecting emails, UK GDPR / EU)
 - [ ] Enable Vercel Web Analytics (cookieless, no banner needed)
 
