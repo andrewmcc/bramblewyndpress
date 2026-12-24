@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bramble Wynd Press — Independent digital publishing</title>
-  <meta name="description" content="Bramble Wynd Press is a new independent publisher of digital books. Join the list to hear our news first.">
+  <title>Toodlehurst’s Hero | Bramble Wynd Press</title>
+  <meta name="description" content="Meet Zug, the St Bernard who becomes Toodlehurst’s Hero. Discover the illustrated story by Annie Murphy and Dick McKean at Bramble Wynd Press.">
   <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121814" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bramble Wynd Press">
   <meta property="og:title" content="Bramble Wynd Press — Books worth losing your way in">
-  <meta property="og:description" content="A new independent publisher of digital books. Join the list to hear our news first.">
+  <meta property="og:description" content="Meet Zug, the St Bernard who becomes Toodlehurst’s Hero. Discover the illustrated story by Annie Murphy and Dick McKean at Bramble Wynd Press.">
   <meta property="og:url" content="https://www.bramblewyndpress.com/">
   <meta property="og:image" content="https://www.bramblewyndpress.com/og.png">
   <meta property="og:image:width" content="1200">
@@ -32,19 +32,12 @@
     "name": "Bramble Wynd Press",
     "url": "https://www.bramblewyndpress.com/",
     "logo": "https://www.bramblewyndpress.com/apple-touch-icon.png",
-    "description": "An independent publisher of digital books."
+    "description": "An independent publisher."
   }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <div class="notice">
-    <div class="wrap">
-      <span>Something is in the making.</span>
-      <a href="#join">Join the list to hear first <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
 
   <header class="masthead">
     <div class="wrap">
@@ -59,6 +52,7 @@
         <span>Bramble Wynd <em>Press</em></span>
       </a>
       <nav aria-label="Primary">
+        <a href="#zug">Zug’s adventures</a>
         <a href="#press">The press</a>
         <a href="#writers">For writers</a>
         <a class="nav-cta" href="#join">Join the list</a>
@@ -67,52 +61,31 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow">Independent digital publishing <span class="nowrap">· Est. 2026</span></p>
-          <h1>Books worth <em>losing your way</em> in.</h1>
-          <p class="lede">Bramble Wynd Press is a new independent publisher of digital books, just getting started. There's more to come, and the list will hear it first.</p>
-          <form class="signup" action="/api/subscribe" method="post" data-signup>
-            <label class="visually-hidden" for="email-hero">Email address</label>
-            <div class="signup-row">
-              <input id="email-hero" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-              <button type="submit">Join the list</button>
-            </div>
-            <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-            <p class="fine">Be the first to hear our news. We only write when there's something worth saying.</p>
-            <p class="status" role="status" aria-live="polite"></p>
-          </form>
+    <script>
+      const seasonEnd = Date.parse("2027-01-06T00:00:00Z");
+      if (Date.now() < seasonEnd) document.documentElement.classList.add("festive");
+    </script>
+    <section class="winter" aria-labelledby="greeting">
+      <div class="wrap spread">
+        <div>
+          <div class="stars" aria-hidden="true">✦　 ✧　 ✦</div>
+          <h1 id="greeting">Merry Christmas<br><em>and a Happy<br>New Year</em></h1>
+          <p>With love from Annie, Dick and Zug<br>at Bramble Wynd Press</p>
+          <a class="storylink" href="#zug">Meet Zug <span aria-hidden="true">↓</span></a>
         </div>
-
-        <div class="shelf" aria-hidden="true">
-          <div class="cover cover-1">
-            <span class="no">No.&nbsp;01</span>
-            <span class="title">Title to be announced</span>
-            <svg class="sprig" viewBox="0 0 64 64">
-              <path d="M32 58V14" stroke="currentColor" stroke-width="1.4" fill="none"/>
-              <path d="M32 30c-8-1-13-6-14-13 8 0 13 5 14 13zM32 40c8-1 13-6 14-13-8 0-13 5-14 13zM32 50c-6-1-10-4-11-10 6 0 10 4 11 10z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="32" cy="10" r="4" fill="#c9a96a"/>
-            </svg>
-            <span class="imprint">Bramble Wynd</span>
-          </div>
-          <div class="cover cover-2">
-            <span class="no">No.&nbsp;02</span>
-            <span class="numeral">ii</span>
-            <span class="title">Forthcoming</span>
-            <span class="imprint">Bramble Wynd</span>
-          </div>
-          <div class="cover cover-3">
-            <span class="pattern"></span>
-            <span class="no">No.&nbsp;03</span>
-            <span class="title">In the making</span>
-            <span class="rule"></span>
-            <span class="imprint">Bramble Wynd</span>
-          </div>
-        </div>
+        <img src="/christmas.webp" width="1060" height="1484" alt="Zug in a Santa hat with Bappy, Ollie, Sammy and Tom in the snow. Merry Christmas from Toodlehurst.">
       </div>
     </section>
-
+    <section class="wrap spread tale" id="zug" aria-labelledby="book-title">
+      <img src="/friends.webp" width="1400" height="933" alt="Zug proudly wears her wooden plaque as her friends greet her on the walk home with Jo.">
+      <div>
+        <p class="eyebrow">Zug’s adventures · A Toodlehurst Tale</p>
+        <h2 id="book-title">Toodlehurst’s <em>Hero</em></h2>
+        <p class="byline">By Annie Murphy and Dick McKean</p>
+        <p>All Zug wants is a quiet spot outside the Second Cup Café to enjoy her bone. Then a man comes running through the door. He’s looking over his shoulder. He really ought to be looking down…</p>
+        <a class="storylink" href="https://www.amazon.co.uk/dp/B0HTK9VSRB">Buy on Amazon UK <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
     <section class="section manifesto" id="press" aria-labelledby="press-heading">
       <div class="wrap">
@@ -120,8 +93,8 @@
         <div data-reveal>
           <blockquote>Good books deserve care at every stage. <em>That's what we're here for.</em></blockquote>
           <div class="body">
-            <p class="dropcap">Bramble Wynd is a new independent press built for the way people read now: on an e-reader on the commute, a phone at midnight, a laptop on a rainy Sunday. Whatever we publish, we want it to read beautifully wherever it's opened.</p>
-            <p>We're taking our time to get things right. There will be more to share soon.</p>
+            <p class="dropcap">Zug was our St Bernard. When we began writing about her, we gave her a village of her own, a butcher who always has a bone to spare and a blackbird who can’t keep a secret.</p>
+            <p>We’re Annie Murphy and Dick McKean. Through Bramble Wynd Press, we invite families to explore Toodlehurst together. As you read aloud, see who spots Tom the Toad first.</p>
           </div>
         </div>
       </div>
@@ -151,30 +124,10 @@
       </div>
     </section>
 
-    <section class="section first-list" aria-labelledby="list-heading">
-      <div class="wrap">
-        <div class="first-list-copy" data-reveal>
-          <p class="eyebrow">III. The first list</p>
-          <h2 id="list-heading">A shelf <em>waiting to be filled.</em></h2>
-          <p>We're working on what comes first. When there's something to show, subscribers will see it before anyone else.</p>
-          <a class="text-link" href="#join">Join the list <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="spines" aria-hidden="true" data-reveal>
-          <span class="spine s1"><b>Bramble Wynd</b><i>No. 01</i></span>
-          <span class="spine s2"><b>Bramble Wynd</b><i>No. 02</i></span>
-          <span class="spine s3"><b>Bramble Wynd</b><i>No. 03</i></span>
-          <span class="spine s4"><b>Bramble Wynd</b><i>No. 04</i></span>
-          <span class="spine s5"><b>Bramble Wynd</b><i>No. 05</i></span>
-          <span class="spine s6"><b>Bramble Wynd</b><i>No. 06</i></span>
-          <span class="shelf-board"></span>
-        </div>
-      </div>
-    </section>
-
     <section class="section writers" id="writers" aria-labelledby="writers-heading">
       <div class="wrap">
         <div data-reveal>
-          <p class="eyebrow">IV. For writers</p>
+          <p class="eyebrow">III. For writers</p>
           <h2 id="writers-heading">Not open <em>just yet.</em></h2>
         </div>
         <div data-reveal>
@@ -218,9 +171,10 @@
           </svg>
           <span>Bramble Wynd <em>Press</em></span>
         </a>
-        <p>Independent digital publishing.</p>
+        <p>Independent publishing.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="#zug">Zug’s adventures</a>
         <a href="#press">The press</a>
         <a href="#writers">For writers</a>
         <a href="#join">Newsletter</a>
